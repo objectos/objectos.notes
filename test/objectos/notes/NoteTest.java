@@ -34,18 +34,6 @@ public class NoteTest {
     long1 = NoteLong1.create(source, "long1", NoteMarker.WARN);
     assertNote(long1, expectedSource, "long1", NoteMarker.WARN);
 
-    final NoteLong1Ref1<String> long1Ref1;
-    long1Ref1 = NoteLong1Ref1.create(source, "long1Ref1", NoteMarker.ERROR);
-    assertNote(long1Ref1, expectedSource, "long1Ref1", NoteMarker.ERROR);
-
-    final NoteLong1Ref2<String, String> long1Ref2;
-    long1Ref2 = NoteLong1Ref2.create(source, "long1Ref2", NoteMarker.TRACE);
-    assertNote(long1Ref2, expectedSource, "long1Ref2", NoteMarker.TRACE);
-
-    final NoteLong2 long2;
-    long2 = NoteLong2.create(source, "long2", NoteMarker.DEBUG);
-    assertNote(long2, expectedSource, "long2", NoteMarker.DEBUG);
-
     final Note0 ref0;
     ref0 = Note0.create(source, "ref0", NoteMarker.INFO);
     assertNote(ref0, expectedSource, "ref0", NoteMarker.INFO);
@@ -104,18 +92,6 @@ public class NoteTest {
     final NoteLong1 long1;
     long1 = NoteLong1.create(source, "long1", NoteMarker.WARN);
     assertNote(long1, source, "long1", NoteMarker.WARN);
-
-    final NoteLong1Ref1<String> long1Ref1;
-    long1Ref1 = NoteLong1Ref1.create(source, "long1Ref1", NoteMarker.ERROR);
-    assertNote(long1Ref1, source, "long1Ref1", NoteMarker.ERROR);
-
-    final NoteLong1Ref2<String, String> long1Ref2;
-    long1Ref2 = NoteLong1Ref2.create(source, "long1Ref2", NoteMarker.TRACE);
-    assertNote(long1Ref2, source, "long1Ref2", NoteMarker.TRACE);
-
-    final NoteLong2 long2;
-    long2 = NoteLong2.create(source, "long2", NoteMarker.DEBUG);
-    assertNote(long2, source, "long2", NoteMarker.DEBUG);
 
     final Note0 ref0;
     ref0 = Note0.create(source, "ref0", NoteMarker.INFO);
@@ -199,15 +175,6 @@ public class NoteTest {
     final NoteLong1 long1;
     long1 = NoteLong1.create(s, "long1", NoteMarker.INFO);
 
-    final NoteLong1Ref1<String> long1Ref1;
-    long1Ref1 = NoteLong1Ref1.create(s, "long1Ref1", NoteMarker.INFO);
-
-    final NoteLong1Ref2<String, String> long1Ref2;
-    long1Ref2 = NoteLong1Ref2.create(s, "long1Ref2", NoteMarker.INFO);
-
-    final NoteLong2 long2;
-    long2 = NoteLong2.create(s, "long2", NoteMarker.INFO);
-
     final Note0 ref0;
     ref0 = Note0.create(s, "ref0", NoteMarker.INFO);
 
@@ -223,9 +190,6 @@ public class NoteTest {
     assertEquals(sink.isEnabled(ref0), false);
 
     sink.send(long1, 1L);
-    sink.send(long1Ref1, 1L, "a");
-    sink.send(long1Ref2, 1L, "a", "b");
-    sink.send(long2, 1L, 2L);
     sink.send(ref0);
     sink.send(ref1, "a");
     sink.send(ref2, "a", "b");

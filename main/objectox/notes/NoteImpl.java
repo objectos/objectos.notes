@@ -21,9 +21,6 @@ import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteLong1Ref1;
-import objectos.notes.NoteLong1Ref2;
-import objectos.notes.NoteLong2;
 import objectos.notes.NoteMarker;
 
 public record NoteImpl(String source, String key, NoteMarker marker)
@@ -33,10 +30,7 @@ public record NoteImpl(String source, String key, NoteMarker marker)
     Note2<Object, Object>,
     Note3<Object, Object, Object>,
 
-    NoteLong1,
-    NoteLong1Ref1<Object>,
-    NoteLong1Ref2<Object, Object>,
-    NoteLong2 {
+    NoteLong1 {
 
   public NoteImpl(Class<?> source, String key, NoteMarker marker) {
     this(

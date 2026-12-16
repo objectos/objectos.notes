@@ -85,34 +85,6 @@ public interface NoteSink {
     @Override
     public void send(NoteLong1 note, long value) {}
 
-    /// Does nothing, this is a no-op sink.
-    ///
-    /// @param <T1> type of the object reference argument
-    /// @param note a note instance (ignored)
-    /// @param value1 a first value (ignored)
-    /// @param value2 a second value (ignored)
-    @Override
-    public <T1> void send(NoteLong1Ref1<T1> note, long value1, T1 value2) {}
-
-    /// Does nothing, this is a no-op sink.
-    ///
-    /// @param <T1> type of the first object reference argument
-    /// @param <T2> type of the second object reference argument
-    /// @param note a note instance (ignored)
-    /// @param value1 a first value (ignored)
-    /// @param value2 a second value (ignored)
-    /// @param value3 a third value (ignored)
-    @Override
-    public <T1, T2> void send(NoteLong1Ref2<T1, T2> note, long value1, T1 value2, T2 value3) {}
-
-    /// Does nothing, this is a no-op sink.
-    ///
-    /// @param note a note instance (ignored)
-    /// @param value1 a first value (ignored)
-    /// @param value2 a second value (ignored)
-    @Override
-    public void send(NoteLong2 note, long value1, long value2) {}
-
   }
 
   /// Returns `true` if the given `note` would be sent by this `NoteSink`
@@ -160,32 +132,5 @@ public interface NoteSink {
   /// @param note a note instance
   /// @param value argument of the consumed note
   void send(NoteLong1 note, long value);
-
-  /// Sends the given note that takes a `long` and an object reference
-  /// arguments.
-  ///
-  /// @param <T1> type of the object reference argument
-  /// @param note a note instance
-  /// @param value1 first argument of the consumed note
-  /// @param value2 second argument of the consumed note
-  <T1> void send(NoteLong1Ref1<T1> note, long value1, T1 value2);
-
-  /// Sends the given note that takes a `long` and two object reference
-  /// arguments.
-  ///
-  /// @param <T1> type of the first object reference argument
-  /// @param <T2> type of the second object reference argument
-  /// @param note a note instance
-  /// @param value1 first argument of the consumed note
-  /// @param value2 second argument of the consumed note
-  /// @param value3 third argument of the consumed note
-  <T1, T2> void send(NoteLong1Ref2<T1, T2> note, long value1, T1 value2, T2 value3);
-
-  /// Sends the given note that takes two `long` arguments.
-  ///
-  /// @param note a note instance
-  /// @param value1 first argument of the consumed note
-  /// @param value2 second argument of the consumed note
-  void send(NoteLong2 note, long value1, long value2);
 
 }

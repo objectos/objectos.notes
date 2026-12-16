@@ -22,10 +22,7 @@ public sealed interface Note
     Note1,
     Note2,
     Note3,
-    NoteLong1,
-    NoteLong1Ref1,
-    NoteLong1Ref2,
-    NoteLong2 {
+    NoteLong1 {
 
   /// Returns `true` if this note has the specified marker.
   ///
