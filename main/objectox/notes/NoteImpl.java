@@ -13,11 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectos.notes;
+package objectox.notes;
 
 import java.util.Objects;
+import objectos.notes.Note;
 
-record NoteImpl(String source, String key, Marker marker)
+public record NoteImpl(String source, String key, Note.Marker marker)
     implements
     Note.Int1,
     Note.Int2,
@@ -33,7 +34,7 @@ record NoteImpl(String source, String key, Marker marker)
     Note.Ref2<Object, Object>,
     Note.Ref3<Object, Object, Object> {
 
-  NoteImpl(Class<?> source, String key, Marker marker) {
+  public NoteImpl(Class<?> source, String key, Note.Marker marker) {
     this(
         source.getCanonicalName(),
 
@@ -43,7 +44,7 @@ record NoteImpl(String source, String key, Marker marker)
     );
   }
 
-  NoteImpl {
+  public NoteImpl {
     Objects.requireNonNull(source, "source == null");
 
     Objects.requireNonNull(key, "key == null");

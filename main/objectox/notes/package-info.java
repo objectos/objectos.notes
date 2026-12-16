@@ -13,20 +13,5 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectos.notes;
-
-/// Represents the severity of a `Note`. They may be used by `Note.Sink`
-/// instances to limit which notes are actually sent.
-enum NoteLevel implements Note.Marker {
-
-  TRACE,
-
-  DEBUG,
-
-  INFO,
-
-  WARN,
-
-  ERROR;
-
-}
+/// Provides the implementation for the `objectos.notes` API.
+package objectox.notes;

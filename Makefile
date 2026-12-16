@@ -81,6 +81,9 @@ TEST_RUNTIME_DEPS := $(SLF4J_NOP)
 TEST_ADD_MODULES := org.testng
 TEST_ADD_MODULES += org.slf4j
 
+## test --add-exports
+TEST_ADD_EXPORTS := objectos.notes/objectox.notes=org.testng
+
 ## test --add-reads
 TEST_ADD_READS := objectos.notes=org.testng
 TEST_ADD_READS += objectos.notes=org.slf4j

@@ -15,6 +15,9 @@
  */
 package objectos.notes;
 
+import objectox.notes.NoteImpl;
+import objectox.notes.NoteLevel;
+
 /// The **Objectos Notes** main interface.
 public sealed interface Note {
 
