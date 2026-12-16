@@ -15,11 +15,11 @@
  */
 package objectox.notes;
 
-import objectos.notes.Note;
+import objectos.notes.NoteMarker;
 
-/// Represents the severity of a `Note`. They may be used by `Note.Sink`
+/// Represents the severity of a `Note`. They may be used by `NoteSink`
 /// instances to limit which notes are actually sent.
-public enum NoteLevel implements Note.Marker {
+public enum NoteLevel implements NoteMarker {
 
   TRACE,
 

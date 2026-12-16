@@ -27,7 +27,7 @@ The project is built by a hand-written `Makefile` — no Gradle/Maven.
 
 Public, exported API:
 
-- `objectos.notes`: main API (`Note`).
+- `objectos.notes`: main API (`Note`, `Note0`..`Note3`, `NoteInt1`..`NoteInt3`, `NoteLong1`, `NoteLong1Ref1`, `NoteLong1Ref2`, `NoteLong2`, `NoteMarker`, `NoteSink`).
 
 Implementation classes live in:
 

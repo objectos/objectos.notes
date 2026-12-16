@@ -16,25 +16,36 @@
 package objectox.notes;
 
 import java.util.Objects;
-import objectos.notes.Note;
+import objectos.notes.Note0;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
+import objectos.notes.Note3;
+import objectos.notes.NoteInt1;
+import objectos.notes.NoteInt2;
+import objectos.notes.NoteInt3;
+import objectos.notes.NoteLong1;
+import objectos.notes.NoteLong1Ref1;
+import objectos.notes.NoteLong1Ref2;
+import objectos.notes.NoteLong2;
+import objectos.notes.NoteMarker;
 
-public record NoteImpl(String source, String key, Note.Marker marker)
+public record NoteImpl(String source, String key, NoteMarker marker)
     implements
-    Note.Int1,
-    Note.Int2,
-    Note.Int3,
+    Note0,
+    Note1<Object>,
+    Note2<Object, Object>,
+    Note3<Object, Object, Object>,
 
-    Note.Long1,
-    Note.Long1Ref1<Object>,
-    Note.Long1Ref2<Object, Object>,
-    Note.Long2,
+    NoteInt1,
+    NoteInt2,
+    NoteInt3,
 
-    Note.Ref0,
-    Note.Ref1<Object>,
-    Note.Ref2<Object, Object>,
-    Note.Ref3<Object, Object, Object> {
+    NoteLong1,
+    NoteLong1Ref1<Object>,
+    NoteLong1Ref2<Object, Object>,
+    NoteLong2 {
 
-  public NoteImpl(Class<?> source, String key, Note.Marker marker) {
+  public NoteImpl(Class<?> source, String key, NoteMarker marker) {
     this(
         source.getCanonicalName(),
 

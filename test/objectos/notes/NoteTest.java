@@ -30,81 +30,81 @@ public class NoteTest {
     final String expectedSource;
     expectedSource = source.getCanonicalName();
 
-    final Note.Int1 int1;
-    int1 = Note.Int1.create(source, "int1", Note.TRACE);
-    assertNote(int1, expectedSource, "int1", Note.TRACE);
+    final NoteInt1 int1;
+    int1 = NoteInt1.create(source, "int1", NoteMarker.TRACE);
+    assertNote(int1, expectedSource, "int1", NoteMarker.TRACE);
 
-    final Note.Int2 int2;
-    int2 = Note.Int2.create(source, "int2", Note.DEBUG);
-    assertNote(int2, expectedSource, "int2", Note.DEBUG);
+    final NoteInt2 int2;
+    int2 = NoteInt2.create(source, "int2", NoteMarker.DEBUG);
+    assertNote(int2, expectedSource, "int2", NoteMarker.DEBUG);
 
-    final Note.Int3 int3;
-    int3 = Note.Int3.create(source, "int3", Note.INFO);
-    assertNote(int3, expectedSource, "int3", Note.INFO);
+    final NoteInt3 int3;
+    int3 = NoteInt3.create(source, "int3", NoteMarker.INFO);
+    assertNote(int3, expectedSource, "int3", NoteMarker.INFO);
 
-    final Note.Long1 long1;
-    long1 = Note.Long1.create(source, "long1", Note.WARN);
-    assertNote(long1, expectedSource, "long1", Note.WARN);
+    final NoteLong1 long1;
+    long1 = NoteLong1.create(source, "long1", NoteMarker.WARN);
+    assertNote(long1, expectedSource, "long1", NoteMarker.WARN);
 
-    final Note.Long1Ref1<String> long1Ref1;
-    long1Ref1 = Note.Long1Ref1.create(source, "long1Ref1", Note.ERROR);
-    assertNote(long1Ref1, expectedSource, "long1Ref1", Note.ERROR);
+    final NoteLong1Ref1<String> long1Ref1;
+    long1Ref1 = NoteLong1Ref1.create(source, "long1Ref1", NoteMarker.ERROR);
+    assertNote(long1Ref1, expectedSource, "long1Ref1", NoteMarker.ERROR);
 
-    final Note.Long1Ref2<String, String> long1Ref2;
-    long1Ref2 = Note.Long1Ref2.create(source, "long1Ref2", Note.TRACE);
-    assertNote(long1Ref2, expectedSource, "long1Ref2", Note.TRACE);
+    final NoteLong1Ref2<String, String> long1Ref2;
+    long1Ref2 = NoteLong1Ref2.create(source, "long1Ref2", NoteMarker.TRACE);
+    assertNote(long1Ref2, expectedSource, "long1Ref2", NoteMarker.TRACE);
 
-    final Note.Long2 long2;
-    long2 = Note.Long2.create(source, "long2", Note.DEBUG);
-    assertNote(long2, expectedSource, "long2", Note.DEBUG);
+    final NoteLong2 long2;
+    long2 = NoteLong2.create(source, "long2", NoteMarker.DEBUG);
+    assertNote(long2, expectedSource, "long2", NoteMarker.DEBUG);
 
-    final Note.Ref0 ref0;
-    ref0 = Note.Ref0.create(source, "ref0", Note.INFO);
-    assertNote(ref0, expectedSource, "ref0", Note.INFO);
+    final Note0 ref0;
+    ref0 = Note0.create(source, "ref0", NoteMarker.INFO);
+    assertNote(ref0, expectedSource, "ref0", NoteMarker.INFO);
 
-    final Note.Ref1<String> ref1;
-    ref1 = Note.Ref1.create(source, "ref1", Note.WARN);
-    assertNote(ref1, expectedSource, "ref1", Note.WARN);
+    final Note1<String> ref1;
+    ref1 = Note1.create(source, "ref1", NoteMarker.WARN);
+    assertNote(ref1, expectedSource, "ref1", NoteMarker.WARN);
 
-    final Note.Ref2<String, String> ref2;
-    ref2 = Note.Ref2.create(source, "ref2", Note.ERROR);
-    assertNote(ref2, expectedSource, "ref2", Note.ERROR);
+    final Note2<String, String> ref2;
+    ref2 = Note2.create(source, "ref2", NoteMarker.ERROR);
+    assertNote(ref2, expectedSource, "ref2", NoteMarker.ERROR);
 
-    final Note.Ref3<String, String, String> ref3;
-    ref3 = Note.Ref3.create(source, "ref3", Note.TRACE);
-    assertNote(ref3, expectedSource, "ref3", Note.TRACE);
+    final Note3<String, String, String> ref3;
+    ref3 = Note3.create(source, "ref3", NoteMarker.TRACE);
+    assertNote(ref3, expectedSource, "ref3", NoteMarker.TRACE);
   }
 
   @Test
   public void createNullKey() {
     expectThrows(NullPointerException.class, () -> {
-      Note.Ref0.create(NoteTest.class, null, Note.INFO);
+      Note0.create(NoteTest.class, null, NoteMarker.INFO);
     });
 
     expectThrows(NullPointerException.class, () -> {
-      Note.Ref0.create("source", null, Note.INFO);
+      Note0.create("source", null, NoteMarker.INFO);
     });
   }
 
   @Test
   public void createNullMarker() {
     expectThrows(NullPointerException.class, () -> {
-      Note.Ref0.create(NoteTest.class, "key", null);
+      Note0.create(NoteTest.class, "key", null);
     });
 
     expectThrows(NullPointerException.class, () -> {
-      Note.Ref0.create("source", "key", null);
+      Note0.create("source", "key", null);
     });
   }
 
   @Test
   public void createNullSource() {
     expectThrows(NullPointerException.class, () -> {
-      Note.Ref0.create((Class<?>) null, "key", Note.INFO);
+      Note0.create((Class<?>) null, "key", NoteMarker.INFO);
     });
 
     expectThrows(NullPointerException.class, () -> {
-      Note.Ref0.create((String) null, "key", Note.INFO);
+      Note0.create((String) null, "key", NoteMarker.INFO);
     });
   }
 
@@ -113,145 +113,145 @@ public class NoteTest {
     final String source;
     source = "custom.source";
 
-    final Note.Int1 int1;
-    int1 = Note.Int1.create(source, "int1", Note.TRACE);
-    assertNote(int1, source, "int1", Note.TRACE);
+    final NoteInt1 int1;
+    int1 = NoteInt1.create(source, "int1", NoteMarker.TRACE);
+    assertNote(int1, source, "int1", NoteMarker.TRACE);
 
-    final Note.Int2 int2;
-    int2 = Note.Int2.create(source, "int2", Note.DEBUG);
-    assertNote(int2, source, "int2", Note.DEBUG);
+    final NoteInt2 int2;
+    int2 = NoteInt2.create(source, "int2", NoteMarker.DEBUG);
+    assertNote(int2, source, "int2", NoteMarker.DEBUG);
 
-    final Note.Int3 int3;
-    int3 = Note.Int3.create(source, "int3", Note.INFO);
-    assertNote(int3, source, "int3", Note.INFO);
+    final NoteInt3 int3;
+    int3 = NoteInt3.create(source, "int3", NoteMarker.INFO);
+    assertNote(int3, source, "int3", NoteMarker.INFO);
 
-    final Note.Long1 long1;
-    long1 = Note.Long1.create(source, "long1", Note.WARN);
-    assertNote(long1, source, "long1", Note.WARN);
+    final NoteLong1 long1;
+    long1 = NoteLong1.create(source, "long1", NoteMarker.WARN);
+    assertNote(long1, source, "long1", NoteMarker.WARN);
 
-    final Note.Long1Ref1<String> long1Ref1;
-    long1Ref1 = Note.Long1Ref1.create(source, "long1Ref1", Note.ERROR);
-    assertNote(long1Ref1, source, "long1Ref1", Note.ERROR);
+    final NoteLong1Ref1<String> long1Ref1;
+    long1Ref1 = NoteLong1Ref1.create(source, "long1Ref1", NoteMarker.ERROR);
+    assertNote(long1Ref1, source, "long1Ref1", NoteMarker.ERROR);
 
-    final Note.Long1Ref2<String, String> long1Ref2;
-    long1Ref2 = Note.Long1Ref2.create(source, "long1Ref2", Note.TRACE);
-    assertNote(long1Ref2, source, "long1Ref2", Note.TRACE);
+    final NoteLong1Ref2<String, String> long1Ref2;
+    long1Ref2 = NoteLong1Ref2.create(source, "long1Ref2", NoteMarker.TRACE);
+    assertNote(long1Ref2, source, "long1Ref2", NoteMarker.TRACE);
 
-    final Note.Long2 long2;
-    long2 = Note.Long2.create(source, "long2", Note.DEBUG);
-    assertNote(long2, source, "long2", Note.DEBUG);
+    final NoteLong2 long2;
+    long2 = NoteLong2.create(source, "long2", NoteMarker.DEBUG);
+    assertNote(long2, source, "long2", NoteMarker.DEBUG);
 
-    final Note.Ref0 ref0;
-    ref0 = Note.Ref0.create(source, "ref0", Note.INFO);
-    assertNote(ref0, source, "ref0", Note.INFO);
+    final Note0 ref0;
+    ref0 = Note0.create(source, "ref0", NoteMarker.INFO);
+    assertNote(ref0, source, "ref0", NoteMarker.INFO);
 
-    final Note.Ref1<String> ref1;
-    ref1 = Note.Ref1.create(source, "ref1", Note.WARN);
-    assertNote(ref1, source, "ref1", Note.WARN);
+    final Note1<String> ref1;
+    ref1 = Note1.create(source, "ref1", NoteMarker.WARN);
+    assertNote(ref1, source, "ref1", NoteMarker.WARN);
 
-    final Note.Ref2<String, String> ref2;
-    ref2 = Note.Ref2.create(source, "ref2", Note.ERROR);
-    assertNote(ref2, source, "ref2", Note.ERROR);
+    final Note2<String, String> ref2;
+    ref2 = Note2.create(source, "ref2", NoteMarker.ERROR);
+    assertNote(ref2, source, "ref2", NoteMarker.ERROR);
 
-    final Note.Ref3<String, String, String> ref3;
-    ref3 = Note.Ref3.create(source, "ref3", Note.TRACE);
-    assertNote(ref3, source, "ref3", Note.TRACE);
+    final Note3<String, String, String> ref3;
+    ref3 = Note3.create(source, "ref3", NoteMarker.TRACE);
+    assertNote(ref3, source, "ref3", NoteMarker.TRACE);
   }
 
   @Test
   public void has() {
     final Note note;
-    note = Note.Ref0.create(NoteTest.class, "key", Note.INFO);
+    note = Note0.create(NoteTest.class, "key", NoteMarker.INFO);
 
-    assertEquals(note.has(Note.TRACE), false);
-    assertEquals(note.has(Note.DEBUG), false);
-    assertEquals(note.has(Note.INFO), true);
-    assertEquals(note.has(Note.WARN), false);
-    assertEquals(note.has(Note.ERROR), false);
+    assertEquals(note.has(NoteMarker.TRACE), false);
+    assertEquals(note.has(NoteMarker.DEBUG), false);
+    assertEquals(note.has(NoteMarker.INFO), true);
+    assertEquals(note.has(NoteMarker.WARN), false);
+    assertEquals(note.has(NoteMarker.ERROR), false);
   }
 
   @Test
   public void hasAny2() {
     final Note note;
-    note = Note.Ref0.create(NoteTest.class, "key", Note.WARN);
+    note = Note0.create(NoteTest.class, "key", NoteMarker.WARN);
 
-    assertEquals(note.hasAny(Note.WARN, Note.ERROR), true);
-    assertEquals(note.hasAny(Note.ERROR, Note.WARN), true);
-    assertEquals(note.hasAny(Note.TRACE, Note.DEBUG), false);
+    assertEquals(note.hasAny(NoteMarker.WARN, NoteMarker.ERROR), true);
+    assertEquals(note.hasAny(NoteMarker.ERROR, NoteMarker.WARN), true);
+    assertEquals(note.hasAny(NoteMarker.TRACE, NoteMarker.DEBUG), false);
   }
 
   @Test
   public void hasAny3() {
     final Note note;
-    note = Note.Ref0.create(NoteTest.class, "key", Note.INFO);
+    note = Note0.create(NoteTest.class, "key", NoteMarker.INFO);
 
-    assertEquals(note.hasAny(Note.INFO, Note.WARN, Note.ERROR), true);
-    assertEquals(note.hasAny(Note.WARN, Note.INFO, Note.ERROR), true);
-    assertEquals(note.hasAny(Note.WARN, Note.ERROR, Note.INFO), true);
-    assertEquals(note.hasAny(Note.TRACE, Note.DEBUG, Note.ERROR), false);
+    assertEquals(note.hasAny(NoteMarker.INFO, NoteMarker.WARN, NoteMarker.ERROR), true);
+    assertEquals(note.hasAny(NoteMarker.WARN, NoteMarker.INFO, NoteMarker.ERROR), true);
+    assertEquals(note.hasAny(NoteMarker.WARN, NoteMarker.ERROR, NoteMarker.INFO), true);
+    assertEquals(note.hasAny(NoteMarker.TRACE, NoteMarker.DEBUG, NoteMarker.ERROR), false);
   }
 
   @Test
   public void hasAny4() {
     final Note note;
-    note = Note.Ref0.create(NoteTest.class, "key", Note.DEBUG);
+    note = Note0.create(NoteTest.class, "key", NoteMarker.DEBUG);
 
-    assertEquals(note.hasAny(Note.DEBUG, Note.INFO, Note.WARN, Note.ERROR), true);
-    assertEquals(note.hasAny(Note.INFO, Note.DEBUG, Note.WARN, Note.ERROR), true);
-    assertEquals(note.hasAny(Note.INFO, Note.WARN, Note.DEBUG, Note.ERROR), true);
-    assertEquals(note.hasAny(Note.INFO, Note.WARN, Note.ERROR, Note.DEBUG), true);
-    assertEquals(note.hasAny(Note.TRACE, Note.INFO, Note.WARN, Note.ERROR), false);
+    assertEquals(note.hasAny(NoteMarker.DEBUG, NoteMarker.INFO, NoteMarker.WARN, NoteMarker.ERROR), true);
+    assertEquals(note.hasAny(NoteMarker.INFO, NoteMarker.DEBUG, NoteMarker.WARN, NoteMarker.ERROR), true);
+    assertEquals(note.hasAny(NoteMarker.INFO, NoteMarker.WARN, NoteMarker.DEBUG, NoteMarker.ERROR), true);
+    assertEquals(note.hasAny(NoteMarker.INFO, NoteMarker.WARN, NoteMarker.ERROR, NoteMarker.DEBUG), true);
+    assertEquals(note.hasAny(NoteMarker.TRACE, NoteMarker.INFO, NoteMarker.WARN, NoteMarker.ERROR), false);
   }
 
   @Test
   public void markers() {
-    assertEquals(Note.TRACE.name(), "TRACE");
-    assertEquals(Note.DEBUG.name(), "DEBUG");
-    assertEquals(Note.INFO.name(), "INFO");
-    assertEquals(Note.WARN.name(), "WARN");
-    assertEquals(Note.ERROR.name(), "ERROR");
+    assertEquals(NoteMarker.TRACE.name(), "TRACE");
+    assertEquals(NoteMarker.DEBUG.name(), "DEBUG");
+    assertEquals(NoteMarker.INFO.name(), "INFO");
+    assertEquals(NoteMarker.WARN.name(), "WARN");
+    assertEquals(NoteMarker.ERROR.name(), "ERROR");
   }
 
   @Test
   public void noOpSink() {
-    final Note.NoOpSink sink;
-    sink = Note.NoOpSink.create();
+    final NoteSink.NoOp sink;
+    sink = NoteSink.NoOp.create();
 
     final Class<?> s;
     s = NoteTest.class;
 
-    final Note.Int1 int1;
-    int1 = Note.Int1.create(s, "int1", Note.INFO);
+    final NoteInt1 int1;
+    int1 = NoteInt1.create(s, "int1", NoteMarker.INFO);
 
-    final Note.Int2 int2;
-    int2 = Note.Int2.create(s, "int2", Note.INFO);
+    final NoteInt2 int2;
+    int2 = NoteInt2.create(s, "int2", NoteMarker.INFO);
 
-    final Note.Int3 int3;
-    int3 = Note.Int3.create(s, "int3", Note.INFO);
+    final NoteInt3 int3;
+    int3 = NoteInt3.create(s, "int3", NoteMarker.INFO);
 
-    final Note.Long1 long1;
-    long1 = Note.Long1.create(s, "long1", Note.INFO);
+    final NoteLong1 long1;
+    long1 = NoteLong1.create(s, "long1", NoteMarker.INFO);
 
-    final Note.Long1Ref1<String> long1Ref1;
-    long1Ref1 = Note.Long1Ref1.create(s, "long1Ref1", Note.INFO);
+    final NoteLong1Ref1<String> long1Ref1;
+    long1Ref1 = NoteLong1Ref1.create(s, "long1Ref1", NoteMarker.INFO);
 
-    final Note.Long1Ref2<String, String> long1Ref2;
-    long1Ref2 = Note.Long1Ref2.create(s, "long1Ref2", Note.INFO);
+    final NoteLong1Ref2<String, String> long1Ref2;
+    long1Ref2 = NoteLong1Ref2.create(s, "long1Ref2", NoteMarker.INFO);
 
-    final Note.Long2 long2;
-    long2 = Note.Long2.create(s, "long2", Note.INFO);
+    final NoteLong2 long2;
+    long2 = NoteLong2.create(s, "long2", NoteMarker.INFO);
 
-    final Note.Ref0 ref0;
-    ref0 = Note.Ref0.create(s, "ref0", Note.INFO);
+    final Note0 ref0;
+    ref0 = Note0.create(s, "ref0", NoteMarker.INFO);
 
-    final Note.Ref1<String> ref1;
-    ref1 = Note.Ref1.create(s, "ref1", Note.INFO);
+    final Note1<String> ref1;
+    ref1 = Note1.create(s, "ref1", NoteMarker.INFO);
 
-    final Note.Ref2<String, String> ref2;
-    ref2 = Note.Ref2.create(s, "ref2", Note.INFO);
+    final Note2<String, String> ref2;
+    ref2 = Note2.create(s, "ref2", NoteMarker.INFO);
 
-    final Note.Ref3<String, String, String> ref3;
-    ref3 = Note.Ref3.create(s, "ref3", Note.INFO);
+    final Note3<String, String, String> ref3;
+    ref3 = Note3.create(s, "ref3", NoteMarker.INFO);
 
     assertEquals(sink.isEnabled(ref0), false);
 
@@ -268,7 +268,7 @@ public class NoteTest {
     sink.send(ref3, "a", "b", "c");
   }
 
-  private void assertNote(Note note, String source, String key, Note.Marker marker) {
+  private void assertNote(Note note, String source, String key, NoteMarker marker) {
     assertEquals(note.source(), source);
     assertEquals(note.key(), key);
     assertEquals(note.marker(), marker);
