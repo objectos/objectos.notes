@@ -32,7 +32,7 @@ public sealed interface Note1<T1> extends Note permits NoteImpl {
   ///
   /// @return a newly created note instance
   @SuppressWarnings("unchecked")
-  static <T1> Note1<T1> create(Class<?> source, String key, NoteMarker marker) {
+  static <T1> Note1<T1> create(Class<?> source, String key, Marker marker) {
     return (Note1<T1>) new NoteImpl(source, key, marker);
   }
 
@@ -45,7 +45,7 @@ public sealed interface Note1<T1> extends Note permits NoteImpl {
   ///
   /// @return a newly created note instance
   @SuppressWarnings("unchecked")
-  static <T1> Note1<T1> create(String source, String key, NoteMarker marker) {
+  static <T1> Note1<T1> create(String source, String key, Marker marker) {
     return (Note1<T1>) new NoteImpl(source, key, marker);
   }
 

@@ -16,4 +16,5 @@
 /// Defines the Objectos Notes API.
 module objectos.notes {
   exports objectos.notes;
+  exports objectos.notes.util;
 }

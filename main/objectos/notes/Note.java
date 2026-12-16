@@ -29,8 +29,8 @@ public sealed interface Note
   /// @param marker the marker
   ///
   /// @return `true` if this note has the specified marker
-  default boolean has(NoteMarker marker) {
-    final NoteMarker self;
+  default boolean has(Marker marker) {
+    final Marker self;
     self = marker();
 
     return self.equals(marker);
@@ -42,8 +42,8 @@ public sealed interface Note
   /// @param marker2 the second marker
   ///
   /// @return `true` if this note has at least one of the specified markers
-  default boolean hasAny(NoteMarker marker1, NoteMarker marker2) {
-    final NoteMarker self;
+  default boolean hasAny(Marker marker1, Marker marker2) {
+    final Marker self;
     self = marker();
 
     return self.equals(marker1)
@@ -57,8 +57,8 @@ public sealed interface Note
   /// @param marker3 the third marker
   ///
   /// @return `true` if this note has at least one of the specified markers
-  default boolean hasAny(NoteMarker marker1, NoteMarker marker2, NoteMarker marker3) {
-    final NoteMarker self;
+  default boolean hasAny(Marker marker1, Marker marker2, Marker marker3) {
+    final Marker self;
     self = marker();
 
     return self.equals(marker1)
@@ -74,8 +74,8 @@ public sealed interface Note
   /// @param marker4 the fourth marker
   ///
   /// @return `true` if this note has at least one of the specified markers
-  default boolean hasAny(NoteMarker marker1, NoteMarker marker2, NoteMarker marker3, NoteMarker marker4) {
-    final NoteMarker self;
+  default boolean hasAny(Marker marker1, Marker marker2, Marker marker3, Marker marker4) {
+    final Marker self;
     self = marker();
 
     return self.equals(marker1)
@@ -93,7 +93,7 @@ public sealed interface Note
   /// Returns the first marker of this note.
   ///
   /// @return the first marker of this note
-  NoteMarker marker();
+  Marker marker();
 
   /// Returns the source of this note. The source of a note is a name that
   /// indicates the origin of a note. The source is typically the fully

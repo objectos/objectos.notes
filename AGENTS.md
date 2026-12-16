@@ -20,14 +20,15 @@ The project is built by a hand-written `Makefile` — no Gradle/Maven.
 ## Layout & module boundaries
 
 - `main/` — production sources (module `objectos.notes`). `test/` — TestNG tests.
-- Exported API (`main/module-info.java`): `objectos.notes`.
+- Exported API (`main/module-info.java`): `objectos.notes`, `objectos.notes.util`.
 - The whole `objectox.*` tree is **not exported** but still shipped in the jar.
 
 ## Objectos Notes
 
 Public, exported API:
 
-- `objectos.notes`: main API (`Note`, `Note0`..`Note3`, `NoteLong1`, `NoteMarker`, `NoteSink`).
+- `objectos.notes`: main API (`Marker`, `Note`, `Note0`..`Note3`, `NoteLong1`, `NoteSink`).
+- `objectos.notes.util`: utility implementations (`NoOpNoteSink`).
 
 Implementation classes live in:
 

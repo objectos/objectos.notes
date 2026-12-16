@@ -28,7 +28,7 @@ public sealed interface Note0 extends Note permits NoteImpl {
   /// @param marker the marker to associate to the note
   ///
   /// @return a newly created note instance
-  static Note0 create(Class<?> source, String key, NoteMarker marker) {
+  static Note0 create(Class<?> source, String key, Marker marker) {
     return new NoteImpl(source, key, marker);
   }
 
@@ -39,7 +39,7 @@ public sealed interface Note0 extends Note permits NoteImpl {
   /// @param marker the marker to associate to the note
   ///
   /// @return a newly created note instance
-  static Note0 create(String source, String key, NoteMarker marker) {
+  static Note0 create(String source, String key, Marker marker) {
     return new NoteImpl(source, key, marker);
   }
 

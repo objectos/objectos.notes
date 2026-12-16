@@ -16,14 +16,14 @@
 package objectox.notes;
 
 import java.util.Objects;
+import objectos.notes.Marker;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteMarker;
 
-public record NoteImpl(String source, String key, NoteMarker marker)
+public record NoteImpl(String source, String key, Marker marker)
     implements
     Note0,
     Note1<Object>,
@@ -32,7 +32,7 @@ public record NoteImpl(String source, String key, NoteMarker marker)
 
     NoteLong1 {
 
-  public NoteImpl(Class<?> source, String key, NoteMarker marker) {
+  public NoteImpl(Class<?> source, String key, Marker marker) {
     this(
         source.getCanonicalName(),
 

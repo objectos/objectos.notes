@@ -15,11 +15,11 @@
  */
 package objectox.notes;
 
-import objectos.notes.NoteMarker;
+import objectos.notes.Marker;
 
 /// Represents the severity of a `Note`. They may be used by `NoteSink`
 /// instances to limit which notes are actually sent.
-public enum NoteLevel implements NoteMarker {
+public enum NoteLevel implements Marker {
 
   TRACE,
 
