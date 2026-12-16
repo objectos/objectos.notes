@@ -15,10 +15,8 @@
  */
 package objectos.notes;
 
-/**
- * Represents the severity of a `Note`. They may be used by `NoteSink`
- * instances to limit which notes are actually sent.
- */
+/// Represents the severity of a `Note`. They may be used by `Note.Sink`
+/// instances to limit which notes are actually sent.
 enum NoteLevel implements Note.Marker {
 
   TRACE,
