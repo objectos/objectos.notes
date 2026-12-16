@@ -83,30 +83,6 @@ public interface NoteSink {
     /// @param note a note instance (ignored)
     /// @param value a value (ignored)
     @Override
-    public void send(NoteInt1 note, int value) {}
-
-    /// Does nothing, this is a no-op sink.
-    ///
-    /// @param note a note instance (ignored)
-    /// @param value1 a first value (ignored)
-    /// @param value2 a second value (ignored)
-    @Override
-    public void send(NoteInt2 note, int value1, int value2) {}
-
-    /// Does nothing, this is a no-op sink.
-    ///
-    /// @param note a note instance (ignored)
-    /// @param value1 a first value (ignored)
-    /// @param value2 a second value (ignored)
-    /// @param value3 a third value (ignored)
-    @Override
-    public void send(NoteInt3 note, int value1, int value2, int value3) {}
-
-    /// Does nothing, this is a no-op sink.
-    ///
-    /// @param note a note instance (ignored)
-    /// @param value a value (ignored)
-    @Override
     public void send(NoteLong1 note, long value) {}
 
     /// Does nothing, this is a no-op sink.
@@ -178,27 +154,6 @@ public interface NoteSink {
   /// @param value2 second argument of the consumed note (can be null)
   /// @param value3 third argument of the consumed note (can be null)
   <T1, T2, T3> void send(Note3<T1, T2, T3> note, T1 value1, T2 value2, T3 value3);
-
-  /// Sends the given note that takes an `int` argument.
-  ///
-  /// @param note a note instance
-  /// @param value argument of the consumed note
-  void send(NoteInt1 note, int value);
-
-  /// Sends the given note that takes two `int` arguments.
-  ///
-  /// @param note a note instance
-  /// @param value1 first argument of the consumed note
-  /// @param value2 second argument of the consumed note
-  void send(NoteInt2 note, int value1, int value2);
-
-  /// Sends the given note that takes three `int` arguments.
-  ///
-  /// @param note a note instance
-  /// @param value1 first argument of the consumed note
-  /// @param value2 second argument of the consumed note
-  /// @param value3 third argument of the consumed note
-  void send(NoteInt3 note, int value1, int value2, int value3);
 
   /// Sends the given note that takes a `long` argument.
   ///

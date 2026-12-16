@@ -20,9 +20,6 @@ import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
-import objectos.notes.NoteInt1;
-import objectos.notes.NoteInt2;
-import objectos.notes.NoteInt3;
 import objectos.notes.NoteLong1;
 import objectos.notes.NoteLong1Ref1;
 import objectos.notes.NoteLong1Ref2;
@@ -35,10 +32,6 @@ public record NoteImpl(String source, String key, NoteMarker marker)
     Note1<Object>,
     Note2<Object, Object>,
     Note3<Object, Object, Object>,
-
-    NoteInt1,
-    NoteInt2,
-    NoteInt3,
 
     NoteLong1,
     NoteLong1Ref1<Object>,

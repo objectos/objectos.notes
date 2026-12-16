@@ -30,18 +30,6 @@ public class NoteTest {
     final String expectedSource;
     expectedSource = source.getCanonicalName();
 
-    final NoteInt1 int1;
-    int1 = NoteInt1.create(source, "int1", NoteMarker.TRACE);
-    assertNote(int1, expectedSource, "int1", NoteMarker.TRACE);
-
-    final NoteInt2 int2;
-    int2 = NoteInt2.create(source, "int2", NoteMarker.DEBUG);
-    assertNote(int2, expectedSource, "int2", NoteMarker.DEBUG);
-
-    final NoteInt3 int3;
-    int3 = NoteInt3.create(source, "int3", NoteMarker.INFO);
-    assertNote(int3, expectedSource, "int3", NoteMarker.INFO);
-
     final NoteLong1 long1;
     long1 = NoteLong1.create(source, "long1", NoteMarker.WARN);
     assertNote(long1, expectedSource, "long1", NoteMarker.WARN);
@@ -112,18 +100,6 @@ public class NoteTest {
   public void createStringSource() {
     final String source;
     source = "custom.source";
-
-    final NoteInt1 int1;
-    int1 = NoteInt1.create(source, "int1", NoteMarker.TRACE);
-    assertNote(int1, source, "int1", NoteMarker.TRACE);
-
-    final NoteInt2 int2;
-    int2 = NoteInt2.create(source, "int2", NoteMarker.DEBUG);
-    assertNote(int2, source, "int2", NoteMarker.DEBUG);
-
-    final NoteInt3 int3;
-    int3 = NoteInt3.create(source, "int3", NoteMarker.INFO);
-    assertNote(int3, source, "int3", NoteMarker.INFO);
 
     final NoteLong1 long1;
     long1 = NoteLong1.create(source, "long1", NoteMarker.WARN);
@@ -220,15 +196,6 @@ public class NoteTest {
     final Class<?> s;
     s = NoteTest.class;
 
-    final NoteInt1 int1;
-    int1 = NoteInt1.create(s, "int1", NoteMarker.INFO);
-
-    final NoteInt2 int2;
-    int2 = NoteInt2.create(s, "int2", NoteMarker.INFO);
-
-    final NoteInt3 int3;
-    int3 = NoteInt3.create(s, "int3", NoteMarker.INFO);
-
     final NoteLong1 long1;
     long1 = NoteLong1.create(s, "long1", NoteMarker.INFO);
 
@@ -255,9 +222,6 @@ public class NoteTest {
 
     assertEquals(sink.isEnabled(ref0), false);
 
-    sink.send(int1, 1);
-    sink.send(int2, 1, 2);
-    sink.send(int3, 1, 2, 3);
     sink.send(long1, 1L);
     sink.send(long1Ref1, 1L, "a");
     sink.send(long1Ref2, 1L, "a", "b");
