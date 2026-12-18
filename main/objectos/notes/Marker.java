@@ -15,28 +15,8 @@
  */
 package objectos.notes;
 
-import objectox.notes.NoteLevel;
-
 /// Markers help to filter out note instances.
-public sealed interface Marker permits NoteLevel {
-
-  /// The TRACE level is typically used for events that are for detailed
-  /// internal workings.
-  Marker TRACE = NoteLevel.TRACE;
-
-  /// The DEBUG level is typically used for events that are for debugging
-  /// purposes.
-  Marker DEBUG = NoteLevel.DEBUG;
-
-  /// The INFO level is typically used for events that are informational.
-  Marker INFO = NoteLevel.INFO;
-
-  /// The WARN level is typically used for events demanding attention.
-  Marker WARN = NoteLevel.WARN;
-
-  /// The ERROR level is typically used for events demanding immediate
-  /// attention.
-  Marker ERROR = NoteLevel.ERROR;
+public sealed interface Marker permits Level {
 
   /// Returns the name of this marker.
   ///

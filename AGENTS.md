@@ -27,12 +27,12 @@ The project is built by a hand-written `Makefile` — no Gradle/Maven.
 
 Public, exported API:
 
-- `objectos.notes`: main API (`Marker`, `Note`, `Note0`..`Note3`, `NoteLong1`, `NoteSink`).
+- `objectos.notes`: main API (`Level`, `Marker`, `Note`, `Note0`..`Note3`, `NoteLong1`, `NoteSink`).
 - `objectos.notes.util`: utility implementations (`NoOpNoteSink`).
 
 Implementation classes live in:
 
-- `objectox.notes` (`NoteImpl`, `NoteLevel`)
+- `objectox.notes` (`NoteImpl`)
 
 ## TDD
 

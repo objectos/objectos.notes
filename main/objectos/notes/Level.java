@@ -13,22 +13,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectox.notes;
-
-import objectos.notes.Marker;
+package objectos.notes;
 
 /// Represents the severity of a `Note`. They may be used by `NoteSink`
 /// instances to limit which notes are actually sent.
-public enum NoteLevel implements Marker {
+public enum Level implements Marker {
 
+  /// The TRACE level is typically used for events that are for detailed
+  /// internal workings.
   TRACE,
 
+  /// The DEBUG level is typically used for events that are for debugging
+  /// purposes.
   DEBUG,
 
+  /// The INFO level is typically used for events that are informational.
   INFO,
 
+  /// The WARN level is typically used for events demanding attention.
   WARN,
 
+  /// The ERROR level is typically used for events demanding immediate
+  /// attention.
   ERROR;
 
 }

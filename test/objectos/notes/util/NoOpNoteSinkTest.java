@@ -17,7 +17,7 @@ package objectos.notes.util;
 
 import static org.testng.Assert.assertEquals;
 
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
@@ -36,19 +36,19 @@ public class NoOpNoteSinkTest {
     s = NoOpNoteSinkTest.class;
 
     final Note0 ref0;
-    ref0 = Note0.create(s, "ref0", Marker.INFO);
+    ref0 = Note0.create(s, "ref0", Level.INFO);
 
     final Note1<String> ref1;
-    ref1 = Note1.create(s, "ref1", Marker.INFO);
+    ref1 = Note1.create(s, "ref1", Level.INFO);
 
     final Note2<String, String> ref2;
-    ref2 = Note2.create(s, "ref2", Marker.INFO);
+    ref2 = Note2.create(s, "ref2", Level.INFO);
 
     final Note3<String, String, String> ref3;
-    ref3 = Note3.create(s, "ref3", Marker.INFO);
+    ref3 = Note3.create(s, "ref3", Level.INFO);
 
     final NoteLong1 long1;
-    long1 = NoteLong1.create(s, "long1", Marker.INFO);
+    long1 = NoteLong1.create(s, "long1", Level.INFO);
 
     assertEquals(sink.isEnabled(ref0), false);
 

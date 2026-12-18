@@ -31,34 +31,34 @@ public class NoteTest {
     expectedSource = source.getCanonicalName();
 
     final NoteLong1 long1;
-    long1 = NoteLong1.create(source, "long1", Marker.WARN);
-    assertNote(long1, expectedSource, "long1", Marker.WARN);
+    long1 = NoteLong1.create(source, "long1", Level.WARN);
+    assertNote(long1, expectedSource, "long1", Level.WARN);
 
     final Note0 ref0;
-    ref0 = Note0.create(source, "ref0", Marker.INFO);
-    assertNote(ref0, expectedSource, "ref0", Marker.INFO);
+    ref0 = Note0.create(source, "ref0", Level.INFO);
+    assertNote(ref0, expectedSource, "ref0", Level.INFO);
 
     final Note1<String> ref1;
-    ref1 = Note1.create(source, "ref1", Marker.WARN);
-    assertNote(ref1, expectedSource, "ref1", Marker.WARN);
+    ref1 = Note1.create(source, "ref1", Level.WARN);
+    assertNote(ref1, expectedSource, "ref1", Level.WARN);
 
     final Note2<String, String> ref2;
-    ref2 = Note2.create(source, "ref2", Marker.ERROR);
-    assertNote(ref2, expectedSource, "ref2", Marker.ERROR);
+    ref2 = Note2.create(source, "ref2", Level.ERROR);
+    assertNote(ref2, expectedSource, "ref2", Level.ERROR);
 
     final Note3<String, String, String> ref3;
-    ref3 = Note3.create(source, "ref3", Marker.TRACE);
-    assertNote(ref3, expectedSource, "ref3", Marker.TRACE);
+    ref3 = Note3.create(source, "ref3", Level.TRACE);
+    assertNote(ref3, expectedSource, "ref3", Level.TRACE);
   }
 
   @Test
   public void createNullKey() {
     expectThrows(NullPointerException.class, () -> {
-      Note0.create(NoteTest.class, null, Marker.INFO);
+      Note0.create(NoteTest.class, null, Level.INFO);
     });
 
     expectThrows(NullPointerException.class, () -> {
-      Note0.create("source", null, Marker.INFO);
+      Note0.create("source", null, Level.INFO);
     });
   }
 
@@ -76,11 +76,11 @@ public class NoteTest {
   @Test
   public void createNullSource() {
     expectThrows(NullPointerException.class, () -> {
-      Note0.create((Class<?>) null, "key", Marker.INFO);
+      Note0.create((Class<?>) null, "key", Level.INFO);
     });
 
     expectThrows(NullPointerException.class, () -> {
-      Note0.create((String) null, "key", Marker.INFO);
+      Note0.create((String) null, "key", Level.INFO);
     });
   }
 
@@ -90,78 +90,78 @@ public class NoteTest {
     source = "custom.source";
 
     final NoteLong1 long1;
-    long1 = NoteLong1.create(source, "long1", Marker.WARN);
-    assertNote(long1, source, "long1", Marker.WARN);
+    long1 = NoteLong1.create(source, "long1", Level.WARN);
+    assertNote(long1, source, "long1", Level.WARN);
 
     final Note0 ref0;
-    ref0 = Note0.create(source, "ref0", Marker.INFO);
-    assertNote(ref0, source, "ref0", Marker.INFO);
+    ref0 = Note0.create(source, "ref0", Level.INFO);
+    assertNote(ref0, source, "ref0", Level.INFO);
 
     final Note1<String> ref1;
-    ref1 = Note1.create(source, "ref1", Marker.WARN);
-    assertNote(ref1, source, "ref1", Marker.WARN);
+    ref1 = Note1.create(source, "ref1", Level.WARN);
+    assertNote(ref1, source, "ref1", Level.WARN);
 
     final Note2<String, String> ref2;
-    ref2 = Note2.create(source, "ref2", Marker.ERROR);
-    assertNote(ref2, source, "ref2", Marker.ERROR);
+    ref2 = Note2.create(source, "ref2", Level.ERROR);
+    assertNote(ref2, source, "ref2", Level.ERROR);
 
     final Note3<String, String, String> ref3;
-    ref3 = Note3.create(source, "ref3", Marker.TRACE);
-    assertNote(ref3, source, "ref3", Marker.TRACE);
+    ref3 = Note3.create(source, "ref3", Level.TRACE);
+    assertNote(ref3, source, "ref3", Level.TRACE);
   }
 
   @Test
   public void has() {
     final Note note;
-    note = Note0.create(NoteTest.class, "key", Marker.INFO);
+    note = Note0.create(NoteTest.class, "key", Level.INFO);
 
-    assertEquals(note.has(Marker.TRACE), false);
-    assertEquals(note.has(Marker.DEBUG), false);
-    assertEquals(note.has(Marker.INFO), true);
-    assertEquals(note.has(Marker.WARN), false);
-    assertEquals(note.has(Marker.ERROR), false);
+    assertEquals(note.has(Level.TRACE), false);
+    assertEquals(note.has(Level.DEBUG), false);
+    assertEquals(note.has(Level.INFO), true);
+    assertEquals(note.has(Level.WARN), false);
+    assertEquals(note.has(Level.ERROR), false);
   }
 
   @Test
   public void hasAny2() {
     final Note note;
-    note = Note0.create(NoteTest.class, "key", Marker.WARN);
+    note = Note0.create(NoteTest.class, "key", Level.WARN);
 
-    assertEquals(note.hasAny(Marker.WARN, Marker.ERROR), true);
-    assertEquals(note.hasAny(Marker.ERROR, Marker.WARN), true);
-    assertEquals(note.hasAny(Marker.TRACE, Marker.DEBUG), false);
+    assertEquals(note.hasAny(Level.WARN, Level.ERROR), true);
+    assertEquals(note.hasAny(Level.ERROR, Level.WARN), true);
+    assertEquals(note.hasAny(Level.TRACE, Level.DEBUG), false);
   }
 
   @Test
   public void hasAny3() {
     final Note note;
-    note = Note0.create(NoteTest.class, "key", Marker.INFO);
+    note = Note0.create(NoteTest.class, "key", Level.INFO);
 
-    assertEquals(note.hasAny(Marker.INFO, Marker.WARN, Marker.ERROR), true);
-    assertEquals(note.hasAny(Marker.WARN, Marker.INFO, Marker.ERROR), true);
-    assertEquals(note.hasAny(Marker.WARN, Marker.ERROR, Marker.INFO), true);
-    assertEquals(note.hasAny(Marker.TRACE, Marker.DEBUG, Marker.ERROR), false);
+    assertEquals(note.hasAny(Level.INFO, Level.WARN, Level.ERROR), true);
+    assertEquals(note.hasAny(Level.WARN, Level.INFO, Level.ERROR), true);
+    assertEquals(note.hasAny(Level.WARN, Level.ERROR, Level.INFO), true);
+    assertEquals(note.hasAny(Level.TRACE, Level.DEBUG, Level.ERROR), false);
   }
 
   @Test
   public void hasAny4() {
     final Note note;
-    note = Note0.create(NoteTest.class, "key", Marker.DEBUG);
+    note = Note0.create(NoteTest.class, "key", Level.DEBUG);
 
-    assertEquals(note.hasAny(Marker.DEBUG, Marker.INFO, Marker.WARN, Marker.ERROR), true);
-    assertEquals(note.hasAny(Marker.INFO, Marker.DEBUG, Marker.WARN, Marker.ERROR), true);
-    assertEquals(note.hasAny(Marker.INFO, Marker.WARN, Marker.DEBUG, Marker.ERROR), true);
-    assertEquals(note.hasAny(Marker.INFO, Marker.WARN, Marker.ERROR, Marker.DEBUG), true);
-    assertEquals(note.hasAny(Marker.TRACE, Marker.INFO, Marker.WARN, Marker.ERROR), false);
+    assertEquals(note.hasAny(Level.DEBUG, Level.INFO, Level.WARN, Level.ERROR), true);
+    assertEquals(note.hasAny(Level.INFO, Level.DEBUG, Level.WARN, Level.ERROR), true);
+    assertEquals(note.hasAny(Level.INFO, Level.WARN, Level.DEBUG, Level.ERROR), true);
+    assertEquals(note.hasAny(Level.INFO, Level.WARN, Level.ERROR, Level.DEBUG), true);
+    assertEquals(note.hasAny(Level.TRACE, Level.INFO, Level.WARN, Level.ERROR), false);
   }
 
   @Test
-  public void markers() {
-    assertEquals(Marker.TRACE.name(), "TRACE");
-    assertEquals(Marker.DEBUG.name(), "DEBUG");
-    assertEquals(Marker.INFO.name(), "INFO");
-    assertEquals(Marker.WARN.name(), "WARN");
-    assertEquals(Marker.ERROR.name(), "ERROR");
+  public void levels() {
+    assertEquals(Level.TRACE.name(), "TRACE");
+    assertEquals(Level.DEBUG.name(), "DEBUG");
+    assertEquals(Level.INFO.name(), "INFO");
+    assertEquals(Level.WARN.name(), "WARN");
+    assertEquals(Level.ERROR.name(), "ERROR");
   }
 
   private void assertNote(Note note, String source, String key, Marker marker) {
